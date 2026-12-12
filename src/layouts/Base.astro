@@ -22,7 +22,8 @@ const fullName = site.suffix ? `${site.name}, ${site.suffix}` : site.name;
 const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.role}, ${site.affiliation}`;
 const pathname = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const canonical = new URL(pathname, Astro.site);
-const shareImage = await getImage({ src: portrait, width: 800, height: 800, format: "jpg" });
+// The picture used when the site is shared: a square cut from the top of the portrait.
+const shareImage = await getImage({ src: portrait, width: 800, height: 800, fit: "cover", position: "top", format: "jpg" });
 const updated = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
 
 const person = {
@@ -69,7 +70,7 @@ const NameTag = home ? "h1" : "p";
     <div class="shell">
       <header class="side">
         <div class="who">
-          <Image class="portrait" src={portrait} alt={`Portrait of ${site.name}`} width={272} height={272} loading="eager" />
+          <Image class="portrait" src={portrait} alt={`Portrait of ${site.name}`} width={320} loading="eager" />
           <div>
             <NameTag class="name"><a href="/">{fullName}</a></NameTag>
             <p class="role">{site.role}<br />{site.affiliation}</p>

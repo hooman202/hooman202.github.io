@@ -14,12 +14,6 @@ const { Content: Vision } = await render(home!);
 const themes = (await getCollection("research")).sort((a, b) => a.data.order - b.data.order);
 const themeText = await Promise.all(themes.map(async (theme) => (await render(theme)).Content));
 const news = sortNews(await getCollection("news")).slice(0, NEWS_SHOWN);
-
-const jump = [
-  { label: "Publications", href: "/publications/", text: "Research contributions" },
-  { label: "Research", href: "/research/", text: "Current projects and research vision" },
-  { label: "CV", href: "/cv/", text: "Academic background" },
-];
 ---
 
 <Base home>
@@ -34,15 +28,6 @@ const jump = [
     <Vision />
   </section>
 
-  <nav class="jump" aria-label="Start here">
-    {jump.map((item) => (
-      <a href={item.href}>
-        <strong>{item.label}<Icon name="arrow-right" /></strong>
-        <span>{item.text}</span>
-      </a>
-    ))}
-  </nav>
-
   <section class="block">
     <div class="block-head">
       <h2>Research themes</h2>
@@ -55,12 +40,11 @@ const jump = [
           <article class="theme">
             {theme.data.image ? (
               <div class="media">
-                <Image src={theme.data.image} alt="" widths={[480, 960]} sizes="(max-width: 560px) 100vw, 360px" />
+                <Image src={theme.data.image} alt="" widths={[480, 960]} sizes="(max-width: 560px) 100vw, 240px" />
               </div>
             ) : (
               <div class="media plain">
                 <Icon name={theme.data.icon} />
-                {theme.data.example && <p><span class="label">Example</span>{theme.data.example}</p>}
               </div>
             )}
             <h3><a href={`/research/#${theme.id}`}>{theme.data.title}</a></h3>
