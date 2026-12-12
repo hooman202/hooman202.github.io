@@ -18,11 +18,53 @@ See more info at https://academicpages.github.io/
 
 ## To run locally (not on GitHub Pages, to serve on your own computer)
 
-1. Clone the repository and made updates as detailed above
-1. Make sure you have ruby-dev, bundler, and nodejs installed: `sudo apt install ruby-dev ruby-bundler nodejs`
+1. Clone the repository and make the updates described above.
+
+### Linux
+
+1. Install Ruby development tools, Bundler, and Node.js: `sudo apt install ruby-dev ruby-bundler nodejs`
 1. Run `bundle clean` to clean up the directory (no need to run `--force`)
-1. Run `bundle install` to install ruby dependencies. If you get errors, delete Gemfile.lock and try again.
-1. Run `bundle exec jekyll liveserve` to generate the HTML and serve it from `localhost:4000` the local server will automatically rebuild and refresh the pages on change.
+1. Run `bundle install` to install Ruby dependencies. If you get errors, delete `Gemfile.lock` and try again.
+1. Run `bundle exec jekyll liveserve` to generate the HTML and serve it at `http://localhost:4000`. The local server will automatically rebuild and refresh the pages when files change.
+
+### Windows
+
+1. Install Ruby with the RubyInstaller for Windows. Choose the Ruby+Devkit version; Ruby 3.1 or 3.2 is a practical choice for this older Jekyll stack. Complete the MSYS2/Devkit installation step from the installer.
+1. Open **PowerShell** or **Command Prompt** and verify Ruby and Bundler:
+
+   ```powershell
+   ruby --version
+   bundler --version
+   ```
+
+   If `bundler` is not found, install it with `gem install bundler`.
+1. Change to the repository directory:
+
+   ```powershell
+   cd C:\path\to\hooman202.github.io
+   ```
+
+1. Install the Ruby dependencies:
+
+   ```powershell
+   bundle install
+   ```
+
+   If native-gem installation or dependency resolution fails, move the existing lockfile aside and regenerate it:
+
+   ```powershell
+   Rename-Item Gemfile.lock Gemfile.lock.old
+   bundle install
+   ```
+
+   Remove `Gemfile.lock.old` only after the site installs successfully. Do not remove `Gemfile.lock` from a working checkout unless dependency resolution is broken.
+1. Start the local server:
+
+   ```powershell
+   bundle exec jekyll liveserve
+   ```
+
+   Open `http://localhost:4000` in a browser. Stop the server with `Ctrl+C`.
 
 # Changelog -- bugfixes and enhancements
 
