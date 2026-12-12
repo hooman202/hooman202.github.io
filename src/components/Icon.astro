@@ -1,0 +1,62 @@
+---
+/* Icons come from the Phosphor icon set (https://phosphoricons.com). To use a new one, add an import and a line to the list below. */
+import arrowRight from "@phosphor-icons/core/assets/regular/arrow-right.svg?raw";
+import arrowUpRight from "@phosphor-icons/core/assets/regular/arrow-up-right.svg?raw";
+import brain from "@phosphor-icons/core/assets/regular/brain.svg?raw";
+import chatsCircle from "@phosphor-icons/core/assets/regular/chats-circle.svg?raw";
+import check from "@phosphor-icons/core/assets/regular/check.svg?raw";
+import copy from "@phosphor-icons/core/assets/regular/copy.svg?raw";
+import cpu from "@phosphor-icons/core/assets/regular/cpu.svg?raw";
+import downloadSimple from "@phosphor-icons/core/assets/regular/download-simple.svg?raw";
+import envelopeSimple from "@phosphor-icons/core/assets/regular/envelope-simple.svg?raw";
+import eye from "@phosphor-icons/core/assets/regular/eye.svg?raw";
+import filePdf from "@phosphor-icons/core/assets/regular/file-pdf.svg?raw";
+import fileText from "@phosphor-icons/core/assets/regular/file-text.svg?raw";
+import flask from "@phosphor-icons/core/assets/regular/flask.svg?raw";
+import githubLogo from "@phosphor-icons/core/assets/regular/github-logo.svg?raw";
+import graduationCap from "@phosphor-icons/core/assets/regular/graduation-cap.svg?raw";
+import linkedinLogo from "@phosphor-icons/core/assets/regular/linkedin-logo.svg?raw";
+import path from "@phosphor-icons/core/assets/regular/path.svg?raw";
+import play from "@phosphor-icons/core/assets/regular/play.svg?raw";
+import quotes from "@phosphor-icons/core/assets/regular/quotes.svg?raw";
+import robot from "@phosphor-icons/core/assets/regular/robot.svg?raw";
+import sparkle from "@phosphor-icons/core/assets/regular/sparkle.svg?raw";
+import student from "@phosphor-icons/core/assets/regular/student.svg?raw";
+import trophy from "@phosphor-icons/core/assets/regular/trophy.svg?raw";
+import usersThree from "@phosphor-icons/core/assets/regular/users-three.svg?raw";
+
+const icons = {
+  "arrow-right": arrowRight,
+  "arrow-up-right": arrowUpRight,
+  brain,
+  "chats-circle": chatsCircle,
+  check,
+  copy,
+  cpu,
+  "download-simple": downloadSimple,
+  "envelope-simple": envelopeSimple,
+  eye,
+  "file-pdf": filePdf,
+  "file-text": fileText,
+  flask,
+  "github-logo": githubLogo,
+  "graduation-cap": graduationCap,
+  "linkedin-logo": linkedinLogo,
+  path,
+  play,
+  quotes,
+  robot,
+  sparkle,
+  student,
+  trophy,
+  "users-three": usersThree,
+};
+
+interface Props {
+  name: keyof typeof icons;
+}
+
+const svg = icons[Astro.props.name].replace("<svg ", '<svg class="icon" aria-hidden="true" focusable="false" ');
+---
+
+<Fragment set:html={svg} />

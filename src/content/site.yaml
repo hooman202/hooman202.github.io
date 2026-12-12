@@ -1,0 +1,34 @@
+# Details shown on every page. Change the text to the right of each colon.
+
+name: Hooman Hedayati
+suffix: Ph.D.
+role: Assistant Professor of Computer Science
+affiliation: East Carolina University
+
+# The short list of research areas under your name on the home page.
+tagline:
+  - Human-Robot Interaction
+  - Artificial Intelligence
+  - Social Robotics
+
+# The large sentence at the top of the home page.
+headline: A future where robots anticipate human needs.
+
+# One or two sentences shown by search engines and when the site is shared.
+description: Hooman Hedayati is an Assistant Professor of Computer Science at East Carolina University. His research covers human-robot interaction, artificial intelligence, and social robotics.
+
+# How your name is written in author lists. It is shown in bold on the Publications page.
+authorName: H. Hedayati
+
+email: hedayatih25@ecu.edu
+
+# Leave a link empty to hide it.
+links:
+  scholar: https://scholar.google.com/citations?user=qA5TmygAAAAJ
+  github: https://github.com/hooman202
+  linkedin:
+
+# To update the CV: replace the PDF in public/files/CV/ (keep the same file name) and change the date here.
+cv:
+  file: /files/CV/Hooman_Hedayati_CV.pdf
+  updated: December 12, 2026

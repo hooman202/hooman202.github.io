@@ -1,0 +1,25 @@
+---
+/* A compact list of papers linked from a research theme or a project. */
+import { getEntries, type ReferenceDataEntry } from "astro:content";
+import { sortPublications } from "../lib/site";
+
+interface Props {
+  publications: ReferenceDataEntry<"publications">[];
+}
+
+const entries = sortPublications(await getEntries(Astro.props.publications));
+---
+
+{entries.length > 0 && (
+  <div class="related">
+    <h3 class="label">Related publications</h3>
+    <ul>
+      {entries.map((entry) => (
+        <li>
+          <a href={`/publications/#${entry.id}`}>{entry.data.title}</a>
+          <span class="tag">{entry.data.venue}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}

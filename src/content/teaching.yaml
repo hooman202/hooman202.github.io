@@ -1,0 +1,47 @@
+# Courses, shown on the Teaching page grouped by institution.
+# Institutions appear in the order they first occur in this list, so keep the newest at the top.
+#
+# To add a course, copy these lines and edit them:
+#
+# - term: Fall 2027
+#   course: Course name
+#   code: CSCI0000        (optional)
+#   role: Instructor
+#   institution: East Carolina University
+
+- term: Spring 2026
+  course: Natural Language Processing
+  role: Instructor
+  institution: East Carolina University
+
+- term: Spring 2026
+  course: Algorithms and Data Structures
+  role: Instructor
+  institution: East Carolina University
+
+- term: Fall 2025-26
+  course: Reinforcement Learning
+  code: CSCI6035
+  role: Instructor
+  institution: East Carolina University
+
+- term: Fall 2025-26
+  course: Data Mining
+  code: CSCI6840
+  role: Instructor
+  institution: East Carolina University
+
+- term: Spring 2015
+  course: Introduction to Computer Science
+  role: Instructor
+  institution: East Carolina University
+
+- term: Spring 2021
+  course: Computational Foundations II
+  role: Teaching Assistant
+  institution: University of Colorado Boulder
+
+- term: Fall 2016
+  course: Software Methods and Tools
+  role: Teaching Assistant
+  institution: University of Colorado Boulder

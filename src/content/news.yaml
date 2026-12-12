@@ -1,0 +1,31 @@
+# News. The home page shows the five most recent items; older ones stay here but are not shown.
+#
+# To add an item, copy these lines to the top of the list and edit them:
+#
+# - date: 2027-03
+#   text: What happened, in one sentence.
+#   link: https://example.com    (optional)
+#
+# The date can be a year (2027), a month (2027-03) or a day (2027-03-14).
+# The order of this list does not matter; items are sorted by date.
+
+- date: 2026-12
+  text: Received Graduate Faculty Status at East Carolina University.
+
+- date: 2026
+  text: Appointed Student Volunteer Chair for HRI 2027.
+
+- date: 2026
+  text: Our paper "Large Language Models for Socially Aware Robots" was accepted at ICSR 2026.
+
+- date: 2025-08
+  text: Joined East Carolina University as an Assistant Professor.
+
+- date: 2023-06-23
+  text: Our IROS 2023 submission got rejected!
+
+- date: 2023-06-10
+  text: One paper submitted to HAI 2023.
+
+- date: 2023-03-01
+  text: One paper submitted to IROS 2023.

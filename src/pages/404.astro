@@ -1,0 +1,17 @@
+---
+/* Shown when someone follows a link to a page that does not exist. */
+import Base from "../layouts/Base.astro";
+import { nav } from "../lib/site";
+---
+
+<Base title="Page not found" description="This page does not exist.">
+  <h1 class="page-title">Page not found</h1>
+  <p class="page-sub">
+    The site was rebuilt and some addresses changed. One of these pages probably has what you are looking for.
+  </p>
+  <div class="prose">
+    <ul>
+      {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+    </ul>
+  </div>
+</Base>

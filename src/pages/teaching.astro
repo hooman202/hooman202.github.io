@@ -1,0 +1,34 @@
+---
+/* Teaching page. Courses come from src/content/teaching.yaml and are grouped by institution. */
+import { getCollection, getEntry } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { site } from "../lib/site";
+
+const page = await getEntry("pages", "teaching");
+const courses = await getCollection("teaching");
+const institutions = [...new Set(courses.map((course) => course.data.institution))];
+---
+
+<Base title={page!.data.title} description={`Courses taught by ${site.name}.`}>
+  <h1 class="page-title">{page!.data.title}</h1>
+  {page!.data.intro && <p class="page-sub">{page!.data.intro}</p>}
+
+  {institutions.map((institution) => (
+    <section class="block">
+      <div class="block-head">
+        <h2>{institution}</h2>
+      </div>
+      <ul class="rows">
+        {courses.filter((course) => course.data.institution === institution).map((course) => (
+          <li class="row">
+            <span class="when">{course.data.term}</span>
+            <div>
+              <p class="what">{course.data.course}{course.data.code && <span class="tag">{course.data.code}</span>}</p>
+              <p class="where">{course.data.role}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>

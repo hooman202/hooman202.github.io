@@ -1,0 +1,64 @@
+---
+/* Projects page. One section per file in src/content/projects/. Optional fields appear only when filled in. */
+import { Image } from "astro:assets";
+import { getCollection, getEntry, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import RelatedPublications from "../components/RelatedPublications.astro";
+import { site } from "../lib/site";
+
+const page = await getEntry("pages", "projects");
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const projectText = await Promise.all(projects.map(async (project) => (await render(project)).Content));
+---
+
+<Base title={page!.data.title} description={`Current research projects led by ${site.name} at ${site.affiliation}.`}>
+  <h1 class="page-title">{page!.data.title}</h1>
+  {page!.data.intro && <p class="page-sub">{page!.data.intro}</p>}
+
+  <div class="entries">
+    {projects.map((project, i) => {
+      const p = project.data;
+      const Text = projectText[i];
+      const facts = [
+        { label: "Research question", value: p.question },
+        { label: "Approach", value: p.approach },
+        { label: "Team", value: p.collaborators.join(", ") },
+      ].filter((fact) => fact.value);
+      return (
+        <section class="entry" id={project.id}>
+          <span class="num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          <div>
+            <h2>{p.title}</h2>
+            {p.status && <ul class="tags"><li class="tag status">{p.status}</li></ul>}
+            <div class="text">
+              <p>{p.summary}</p>
+              <Text />
+            </div>
+            {p.image && (
+              <div class="media">
+                <Image src={p.image} alt="" widths={[760, 1520]} sizes="(max-width: 900px) 100vw, 710px" />
+              </div>
+            )}
+            {p.video && (
+              <div class="actions">
+                <a class="btn" href={p.video}><Icon name="play" />Watch the video</a>
+              </div>
+            )}
+            {facts.length > 0 && (
+              <dl class="facts">
+                {facts.map((fact) => (
+                  <Fragment>
+                    <dt class="label">{fact.label}</dt>
+                    <dd>{fact.value}</dd>
+                  </Fragment>
+                ))}
+              </dl>
+            )}
+            <RelatedPublications publications={p.publications} />
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</Base>

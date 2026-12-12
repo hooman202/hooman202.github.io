@@ -1,0 +1,44 @@
+---
+/* Research page. One section per file in src/content/research/. */
+import { Image } from "astro:assets";
+import { getCollection, getEntry, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import RelatedPublications from "../components/RelatedPublications.astro";
+import { site } from "../lib/site";
+
+const page = await getEntry("pages", "research");
+const themes = (await getCollection("research")).sort((a, b) => a.data.order - b.data.order);
+const themeText = await Promise.all(themes.map(async (theme) => (await render(theme)).Content));
+---
+
+<Base title={page!.data.title} description={`Research themes of ${site.name}: ${themes.map((theme) => theme.data.title).join(", ")}.`}>
+  <h1 class="page-title">{page!.data.title}</h1>
+  {page!.data.intro && <p class="page-sub">{page!.data.intro}</p>}
+
+  <div class="entries">
+    {themes.map((theme, i) => {
+      const Text = themeText[i];
+      return (
+        <section class="entry" id={theme.id}>
+          <span class="num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          <div>
+            <h2>{theme.data.title}</h2>
+            <div class="text"><Text /></div>
+            {theme.data.image && (
+              <div class="media">
+                <Image src={theme.data.image} alt="" widths={[760, 1520]} sizes="(max-width: 900px) 100vw, 710px" />
+              </div>
+            )}
+            {theme.data.example && (
+              <dl class="facts">
+                <dt class="label">Example</dt>
+                <dd>{theme.data.example}</dd>
+              </dl>
+            )}
+            <RelatedPublications publications={theme.data.publications} />
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</Base>

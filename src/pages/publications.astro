@@ -1,0 +1,125 @@
+---
+/* Publications page. One row per file in src/content/publications/, grouped by type, with filters. */
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import PublicationRow from "../components/PublicationRow.astro";
+import { publicationGroup, publicationGroups, site, sortPublications } from "../lib/site";
+
+const all = sortPublications(await getCollection("publications"));
+const groups = publicationGroups
+  .map((group) => ({ ...group, items: all.filter((p) => publicationGroup(p) === group.key) }))
+  .filter((group) => group.items.length > 0);
+
+/* Filter buttons are built from the content, so new areas and years appear automatically. */
+const preferredAreas = ["Human-Robot Interaction", "Robotics", "Artificial Intelligence", "Human-Computer Interaction"];
+const usedAreas = [...new Set(all.flatMap((p) => p.data.areas))];
+const areas = [...preferredAreas.filter((a) => usedAreas.includes(a)), ...usedAreas.filter((a) => !preferredAreas.includes(a)).sort()];
+const years = [...new Set(all.map((p) => p.data.year))].sort((a, b) => b - a);
+const hasAwards = all.some((p) => p.data.award);
+---
+
+<Base title="Publications" description={`Publications by ${site.name} on human-robot interaction, robotics, and artificial intelligence.`}>
+  <h1 class="page-title">Publications</h1>
+  <p class="page-sub">
+    Grouped by type, newest first.{" "}
+    {site.links.scholar && <Fragment>Citation counts are on <a href={site.links.scholar}>Google Scholar</a>.</Fragment>}
+  </p>
+
+  <div class="toolbar" role="group" aria-label="Filter publications">
+    <div class="line" data-filter="area">
+      <span class="label">Area</span>
+      <button class="chip" type="button" data-value="" aria-pressed="true">All</button>
+      {areas.map((area) => <button class="chip" type="button" data-value={area} aria-pressed="false">{area}</button>)}
+    </div>
+    <div class="line" data-filter="year">
+      <span class="label">Year</span>
+      <button class="chip" type="button" data-value="" aria-pressed="true">All</button>
+      {years.map((year) => <button class="chip" type="button" data-value={year} aria-pressed="false">{year}</button>)}
+    </div>
+    <div class="line">
+      {hasAwards && (
+        <Fragment>
+          <span class="label">Show</span>
+          <button class="chip award" type="button" id="awards-only" aria-pressed="false"><Icon name="trophy" />Award papers</button>
+        </Fragment>
+      )}
+      <span class="count" id="count" aria-live="polite">{all.length} publications</span>
+    </div>
+  </div>
+
+  {groups.map((group) => (
+    <section class="group" data-group>
+      <h2>{group.label} <span data-group-count>{group.items.length}</span></h2>
+      <div class="pubs">
+        {group.items.map((entry) => <PublicationRow entry={entry} />)}
+      </div>
+    </section>
+  ))}
+  <p class="empty" id="empty" hidden>No publications match these filters.</p>
+</Base>
+
+<script>
+  const state = { area: "", year: "", awards: false };
+  const rows = [...document.querySelectorAll<HTMLElement>(".pub")];
+  const count = document.getElementById("count")!;
+  const empty = document.getElementById("empty")!;
+
+  function apply() {
+    let shown = 0;
+    for (const row of rows) {
+      const match =
+        (!state.area || row.dataset.areas!.split("|").includes(state.area)) &&
+        (!state.year || row.dataset.year === state.year) &&
+        (!state.awards || row.dataset.award === "true");
+      row.hidden = !match;
+      if (match) shown += 1;
+    }
+    for (const group of document.querySelectorAll<HTMLElement>("[data-group]")) {
+      const visible = group.querySelectorAll(".pub:not([hidden])").length;
+      group.hidden = visible === 0;
+      group.querySelector("[data-group-count]")!.textContent = String(visible);
+    }
+    count.textContent = shown === rows.length ? `${shown} publications` : `${shown} of ${rows.length} publications`;
+    empty.hidden = shown > 0;
+  }
+
+  for (const line of document.querySelectorAll<HTMLElement>("[data-filter]")) {
+    const key = line.dataset.filter as "area" | "year";
+    line.addEventListener("click", (event) => {
+      const chip = (event.target as HTMLElement).closest<HTMLElement>(".chip");
+      if (!chip) return;
+      state[key] = chip.dataset.value ?? "";
+      for (const other of line.querySelectorAll(".chip")) other.setAttribute("aria-pressed", String(other === chip));
+      apply();
+    });
+  }
+
+  const awardsOnly = document.getElementById("awards-only");
+  awardsOnly?.addEventListener("click", () => {
+    state.awards = !state.awards;
+    awardsOnly.setAttribute("aria-pressed", String(state.awards));
+    apply();
+  });
+
+  /* BibTeX: show or hide the entry, and copy it. */
+  for (const toggle of document.querySelectorAll<HTMLButtonElement>(".bib-toggle")) {
+    toggle.addEventListener("click", () => {
+      const panel = document.getElementById(toggle.getAttribute("aria-controls")!)!;
+      panel.hidden = !panel.hidden;
+      toggle.setAttribute("aria-expanded", String(!panel.hidden));
+    });
+  }
+  for (const button of document.querySelectorAll<HTMLButtonElement>(".bib-copy")) {
+    button.addEventListener("click", async () => {
+      const label = button.querySelector("span")!;
+      try {
+        await navigator.clipboard.writeText(button.parentElement!.querySelector("code")!.textContent ?? "");
+        label.textContent = "Copied";
+      } catch {
+        label.textContent = "Press Ctrl+C";
+      }
+      setTimeout(() => (label.textContent = "Copy"), 1800);
+    });
+  }
+</script>

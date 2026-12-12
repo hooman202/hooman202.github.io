@@ -1,0 +1,89 @@
+---
+/* Home page. The text comes from src/content/site.yaml, pages/home.md, research/ and news.yaml. */
+import { Image } from "astro:assets";
+import { getCollection, getEntry, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { formatNewsDate, site, sortNews } from "../lib/site";
+
+const NEWS_SHOWN = 5;
+
+const home = await getEntry("pages", "home");
+const { Content: Vision } = await render(home!);
+
+const themes = (await getCollection("research")).sort((a, b) => a.data.order - b.data.order);
+const themeText = await Promise.all(themes.map(async (theme) => (await render(theme)).Content));
+const news = sortNews(await getCollection("news")).slice(0, NEWS_SHOWN);
+
+const jump = [
+  { label: "Publications", href: "/publications/", text: "Research contributions" },
+  { label: "Research", href: "/research/", text: "Current projects and research vision" },
+  { label: "CV", href: "/cv/", text: "Academic background" },
+];
+---
+
+<Base home>
+  {site.headline && <p class="lede">{site.headline}</p>}
+  {site.tagline.length > 0 && (
+    <ul class="fields" aria-label="Research areas">
+      {site.tagline.map((field) => <li>{field}</li>)}
+    </ul>
+  )}
+
+  <section class="prose" aria-label={home!.data.title}>
+    <Vision />
+  </section>
+
+  <nav class="jump" aria-label="Start here">
+    {jump.map((item) => (
+      <a href={item.href}>
+        <strong>{item.label}<Icon name="arrow-right" /></strong>
+        <span>{item.text}</span>
+      </a>
+    ))}
+  </nav>
+
+  <section class="block">
+    <div class="block-head">
+      <h2>Research themes</h2>
+      <a href="/research/">Research overview <Icon name="arrow-right" /></a>
+    </div>
+    <div class="gallery">
+      {themes.map((theme, i) => {
+        const Text = themeText[i];
+        return (
+          <article class="theme">
+            {theme.data.image ? (
+              <div class="media">
+                <Image src={theme.data.image} alt="" widths={[480, 960]} sizes="(max-width: 560px) 100vw, 360px" />
+              </div>
+            ) : (
+              <div class="media plain">
+                <Icon name={theme.data.icon} />
+                {theme.data.example && <p><span class="label">Example</span>{theme.data.example}</p>}
+              </div>
+            )}
+            <h3><a href={`/research/#${theme.id}`}>{theme.data.title}</a></h3>
+            <div class="text"><Text /></div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  {news.length > 0 && (
+    <section class="block">
+      <div class="block-head">
+        <h2>News</h2>
+      </div>
+      <dl class="news">
+        {news.map((item) => (
+          <Fragment>
+            <dt>{formatNewsDate(item.data.date)}</dt>
+            <dd>{item.data.link ? <a href={item.data.link}>{item.data.text}</a> : item.data.text}</dd>
+          </Fragment>
+        ))}
+      </dl>
+    </section>
+  )}
+</Base>

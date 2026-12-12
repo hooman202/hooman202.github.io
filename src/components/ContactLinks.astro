@@ -1,0 +1,23 @@
+---
+/* The list of links (Scholar, email, CV, ...). Shown in the sidebar on wide screens and in the footer on phones. */
+import Icon from "./Icon.astro";
+import { site } from "../lib/site";
+
+const links = [
+  { label: "Google Scholar", href: site.links.scholar, icon: "graduation-cap" },
+  { label: "Email", href: `mailto:${site.email}`, icon: "envelope-simple" },
+  { label: "CV (PDF)", href: site.cv.file, icon: "file-pdf" },
+  { label: "GitHub", href: site.links.github, icon: "github-logo" },
+  { label: "LinkedIn", href: site.links.linkedin, icon: "linkedin-logo" },
+] as const;
+---
+
+<ul class="contact">
+  {links.filter((link) => link.href).map((link) => (
+    <li>
+      <a href={link.href} rel={link.href!.startsWith("http") ? "me noopener" : undefined}>
+        <Icon name={link.icon} />{link.label}
+      </a>
+    </li>
+  ))}
+</ul>

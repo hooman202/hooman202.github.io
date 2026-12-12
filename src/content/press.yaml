@@ -1,0 +1,29 @@
+# Press coverage, shown on the CV page.
+#
+# - outlet: Name of the publication
+#   title: Headline of the article
+#   url: https://example.com/article     (optional; without it the headline is shown as plain text)
+
+- outlet: TechXplore
+  title: A new approach that could improve how robots interact in conversational groups
+  url: https://techxplore.com/news/2022-04-approach-robots-interact-conversational-groups.html
+
+- outlet: Interesting Engineering
+  title: Pufferfish Mimicking Drones to Improve Aerial Safety
+  url: https://interestingengineering.com/innovation/pufferfish-mimicking-drones-to-improve-aerial-safety
+
+- outlet: Hackster
+  title: PufferBot Is an Aerial Robot That Can Change Shape In-Flight
+  url: https://www.hackster.io/news/pufferbot-is-an-aerial-robot-that-can-change-shape-in-flight-0be9c211ce07
+
+- outlet: TechXplore
+  title: "PufferBot: A flying robot with an expandable body"
+  url: https://techxplore.com/news/2020-09-pufferbot-robot-body.html
+
+- outlet: Tech Explorist
+  title: "PufferBot: Pufferfish-inspired robot could make flying drones safer"
+  url: https://www.techexplorist.com/pufferbot-pufferfish-inspired-robot-flying-drones-safer/35826/
+
+- outlet: IEEE Spectrum
+  title: Augmented Reality Makes Robots Better Coworkers
+  url: https://spectrum.ieee.org/augmented-reality-makes-robots-better-coworkers

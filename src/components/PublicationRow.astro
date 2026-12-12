@@ -1,0 +1,92 @@
+---
+/* One paper: picture, title, authors, description, tags and buttons. */
+import { Image } from "astro:assets";
+import { render, type CollectionEntry } from "astro:content";
+import Icon from "./Icon.astro";
+import { site } from "../lib/site";
+
+interface Props {
+  entry: CollectionEntry<"publications">;
+}
+
+const { entry } = Astro.props;
+const p = entry.data;
+const { Content } = await render(entry);
+
+const isSelf = (author: string) => author.replace(/\*/g, "").trim() === site.authorName;
+const paperUrl = p.doi ? `https://doi.org/${p.doi}` : undefined;
+const statusLabel = { published: undefined, accepted: "Accepted, to appear", "under-review": "Under review" }[p.status];
+---
+
+<article
+  class="pub"
+  id={entry.id}
+  data-areas={p.areas.join("|")}
+  data-year={p.year}
+  data-award={p.award ? "true" : undefined}
+>
+  {p.image ? (
+    <div class="media">
+      {p.image.format === "gif" ? (
+        <img
+          src={p.image.src}
+          width={p.image.width}
+          height={p.image.height}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          class:list={{ contain: p.imageFit === "contain" }}
+        />
+      ) : (
+        <Image
+          src={p.image}
+          alt=""
+          widths={[400, 800]}
+          sizes="(max-width: 560px) 100vw, 200px"
+          class:list={{ contain: p.imageFit === "contain" }}
+        />
+      )}
+    </div>
+  ) : (
+    <div class="media plain" aria-hidden="true">
+      <strong>{p.venue.replace(/\s*\d{4}$/, "")}</strong>
+      <span>{p.year}</span>
+    </div>
+  )}
+
+  <div class="body">
+    <h3>{p.title}</h3>
+    <p class="authors">
+      {p.authors.map((author, i) => (
+        <Fragment>{isSelf(author) ? <b>{author}</b> : author}{i < p.authors.length - 1 ? ", " : ""}</Fragment>
+      ))}
+    </p>
+    <div class="summary"><Content /></div>
+
+    <ul class="tags">
+      <li class="tag" title={p.venueFull}>{p.venue}</li>
+      {statusLabel && <li class="tag status">{statusLabel}</li>}
+      {p.award && <li class="tag award"><Icon name="trophy" />{p.award}</li>}
+      {p.note && <li class="tag note">{p.note}</li>}
+    </ul>
+
+    {(paperUrl || p.pdf || p.video || p.bibtex) && (
+      <div class="actions">
+        {paperUrl && <a class="btn" href={paperUrl}><Icon name="file-text" />Paper</a>}
+        {p.pdf && <a class="btn" href={p.pdf}><Icon name="file-pdf" />PDF</a>}
+        {p.video && <a class="btn" href={p.video}><Icon name="play" />Video</a>}
+        {p.bibtex && (
+          <button class="btn bib-toggle" type="button" aria-expanded="false" aria-controls={`bib-${entry.id}`}>
+            <Icon name="quotes" />BibTeX
+          </button>
+        )}
+      </div>
+    )}
+    {p.bibtex && (
+      <div class="bib" id={`bib-${entry.id}`} hidden>
+        <pre tabindex="0"><code>{p.bibtex.trim()}</code></pre>
+        <button class="btn bib-copy" type="button"><Icon name="copy" /><span>Copy</span></button>
+      </div>
+    )}
+  </div>
+</article>

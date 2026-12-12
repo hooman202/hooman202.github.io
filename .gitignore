@@ -1,0 +1,9 @@
+# Dependencies and build output (both are recreated automatically)
+node_modules/
+dist/
+.astro/
+
+# Local files
+.env
+.DS_Store
+Thumbs.db

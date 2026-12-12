@@ -1,0 +1,50 @@
+---
+/* People page. The text comes from pages/people.md; members come from files in src/content/people/. */
+import { Image } from "astro:assets";
+import { getCollection, getEntry, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { site } from "../lib/site";
+
+const page = await getEntry("pages", "people");
+const { Content } = await render(page!);
+
+const people = (await getCollection("people")).sort((a, b) => a.data.order - b.data.order);
+const withText = await Promise.all(people.map(async (person) => ({ person, Text: (await render(person)).Content })));
+const sections = [
+  { label: "Current members", items: withText.filter(({ person }) => person.data.group === "current") },
+  { label: "Alumni", items: withText.filter(({ person }) => person.data.group === "alumni") },
+].filter((section) => section.items.length > 0);
+
+const initials = (name: string) => name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("").toUpperCase();
+---
+
+<Base title="People" description={`Join the Human-Robot Interaction Research Group led by ${site.name} at ${site.affiliation}.`}>
+  <h1 class="page-title long">{page!.data.title}</h1>
+  <div class="prose">
+    <Content />
+  </div>
+
+  {sections.map((section) => (
+    <section class="block">
+      <div class="block-head">
+        <h2>{section.label}</h2>
+      </div>
+      <div class="people">
+        {section.items.map(({ person, Text }) => (
+          <article class="person">
+            <div class="photo">
+              {person.data.photo
+                ? <Image src={person.data.photo} alt="" width={144} height={144} />
+                : <span aria-hidden="true">{initials(person.data.name)}</span>}
+            </div>
+            <div>
+              <h3>{person.data.link ? <a href={person.data.link}>{person.data.name}</a> : person.data.name}</h3>
+              <p class="role">{person.data.role}</p>
+              <div class="text"><Text /></div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+</Base>

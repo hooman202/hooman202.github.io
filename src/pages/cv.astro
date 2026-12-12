@@ -1,0 +1,89 @@
+---
+/* CV page: a short web CV (cv.yaml, awards.yaml, press.yaml) and the full PDF (site.yaml). */
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../lib/site";
+
+const experience = await getCollection("experience");
+const education = await getCollection("education");
+const awards = (await getCollection("awards")).sort((a, b) => b.data.year - a.data.year || a.id.localeCompare(b.id));
+const press = await getCollection("press");
+---
+
+<Base title="CV" description={`Curriculum vitae of ${site.name}, ${site.role} at ${site.affiliation}.`}>
+  <h1 class="page-title">Curriculum Vitae</h1>
+  <p class="page-sub">
+    A short version is below. Grants, patents, invited talks and service are in the full CV.
+  </p>
+  <div class="download">
+    <a class="btn primary" href={site.cv.file}><Icon name="download-simple" />Download full CV (PDF)</a>
+    <span class="label">Updated {site.cv.updated}</span>
+  </div>
+
+  <section class="block">
+    <div class="block-head"><h2>Experience</h2></div>
+    <ul class="rows">
+      {experience.map((item) => (
+        <li class="row">
+          <span class="when">{item.data.dates}</span>
+          <div>
+            <p class="what">{item.data.role}</p>
+            <p class="where">{item.data.place}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><h2>Education</h2></div>
+    <ul class="rows">
+      {education.map((item) => (
+        <li class="row">
+          <span class="when">{item.data.date}</span>
+          <div>
+            <p class="what">{item.data.degree}</p>
+            <p class="where">{item.data.place}</p>
+            {item.data.details.map((detail) => <p class="more">{detail}</p>)}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {awards.length > 0 && (
+    <section class="block" id="awards">
+      <div class="block-head"><h2>Honors and awards</h2></div>
+      <ul class="rows">
+        {awards.map((item) => (
+          <li class="row">
+            <span class="when">{item.data.year}</span>
+            <div>
+              <p class="what">{item.data.title}</p>
+              {item.data.from && <p class="where">{item.data.from}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {press.length > 0 && (
+    <section class="block" id="press">
+      <div class="block-head"><h2>Press</h2></div>
+      <ul class="rows">
+        {press.map((item) => (
+          <li class="row">
+            <span class="when">{item.data.outlet}</span>
+            <div>
+              <p class="where">
+                {item.data.url ? <a href={item.data.url}>{item.data.title}</a> : item.data.title}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Base>

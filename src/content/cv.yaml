@@ -1,0 +1,40 @@
+# The short CV shown on the CV page. The full CV is the PDF (see site.yaml).
+
+experience:
+  - role: Assistant Professor
+    place: East Carolina University
+    dates: Aug 2025 to present
+
+  - role: Postdoctoral Researcher
+    place: Kyoto University
+    dates: Feb 2022 to Apr 2024
+
+  - role: Postdoctoral Researcher
+    place: University of North Carolina at Chapel Hill
+    dates: Sep 2021 to Dec 2021
+
+  - role: Research and Development Lab Associate
+    place: Disney Research
+    dates: May 2019 to Aug 2019
+
+  - role: Research Intern
+    place: Microsoft Research
+    dates: May 2018 to Aug 2018
+
+education:
+  - degree: Ph.D. in Computer Science
+    place: University of Colorado Boulder
+    date: Dec 2021
+    details:
+      - 'Thesis: "Improving Human-Robot Conversational Groups"'
+      - "Committee chair: Daniel Szafir"
+
+  - degree: M.Sc. in Computer Science
+    place: East Carolina University
+    date: Dec 2015
+    details:
+      - 'Thesis: "MRSL: Neural Network based Positioning System"'
+
+  - degree: B.Sc. in Electrical Engineering
+    place: Lahijan Azad University, Iran
+    date: July 2012

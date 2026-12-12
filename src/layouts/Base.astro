@@ -1,0 +1,101 @@
+---
+/* The frame shared by every page: browser metadata, the sidebar and the footer. */
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "../styles/global.css";
+import { getImage, Image } from "astro:assets";
+import ContactLinks from "../components/ContactLinks.astro";
+import { nav, site } from "../lib/site";
+import portrait from "../content/images/portrait.jpg";
+
+interface Props {
+  /** Shown in the browser tab. Leave out on the home page. */
+  title?: string;
+  description?: string;
+  /** The home page uses the name as its main heading; other pages use their own title. */
+  home?: boolean;
+}
+
+const { title, description = site.description, home = false } = Astro.props;
+
+const fullName = site.suffix ? `${site.name}, ${site.suffix}` : site.name;
+const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.role}, ${site.affiliation}`;
+const pathname = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonical = new URL(pathname, Astro.site);
+const shareImage = await getImage({ src: portrait, width: 800, height: 800, format: "jpg" });
+const updated = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  honorificSuffix: site.suffix,
+  jobTitle: site.role,
+  affiliation: { "@type": "CollegeOrUniversity", name: site.affiliation },
+  url: Astro.site?.href,
+  email: `mailto:${site.email}`,
+  image: new URL(shareImage.src, Astro.site).href,
+  knowsAbout: site.tagline,
+  sameAs: Object.values(site.links).filter(Boolean),
+};
+
+const NameTag = home ? "h1" : "p";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    {Astro.url.pathname.startsWith("/404") ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(shareImage.src, Astro.site)} />
+    <meta name="twitter:card" content="summary" />
+    {home && <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />}
+    <script is:inline>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <div class="shell">
+      <header class="side">
+        <div class="who">
+          <Image class="portrait" src={portrait} alt={`Portrait of ${site.name}`} width={272} height={272} loading="eager" />
+          <div>
+            <NameTag class="name"><a href="/">{fullName}</a></NameTag>
+            <p class="role">{site.role}<br />{site.affiliation}</p>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Main">
+          {nav.map((item) => {
+            const current = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+            return <a href={item.href} aria-current={current ? "page" : undefined}>{item.label}</a>;
+          })}
+        </nav>
+
+        <ContactLinks />
+      </header>
+
+      <div class="column">
+        <main id="content">
+          <slot />
+        </main>
+
+        <footer class="foot">
+          <ContactLinks />
+          <p>&copy; {new Date().getFullYear()} {site.name}. Last updated {updated}.</p>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

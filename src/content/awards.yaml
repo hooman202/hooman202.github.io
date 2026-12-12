@@ -1,0 +1,42 @@
+# Honors and awards, shown on the CV page. Newest first.
+#
+# - year: 2027
+#   title: Name of the award
+#   from: Who gave it        (optional)
+
+- year: 2021
+  title: Outstanding Research Excellence Award
+  from: University of Colorado Boulder
+
+- year: 2021
+  title: Dissertation Completion Fellowship
+  from: University of Colorado Boulder
+
+- year: 2021
+  title: Ralph J. Slutz Student Excellence Award
+
+- year: 2018
+  title: Outstanding Research Excellence Award
+  from: University of Colorado Boulder
+
+- year: 2018
+  title: Best Paper Award
+  from: ACM/IEEE HRI '18
+
+- year: 2018
+  title: Best Paper Award Nominee
+  from: ACM/IEEE HRI '18
+
+- year: 2015
+  title: Outstanding Graduate Student Award
+  from: East Carolina University
+
+- year: 2015
+  title: Best Research Award, ECU Research Week
+  from: East Carolina University
+
+- year: 2015
+  title: Golden Key International Honor Society
+
+- year: 2015
+  title: Phi Kappa Phi Honor Society
